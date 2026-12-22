@@ -529,7 +529,7 @@ export function createGameLogInspectTool(options: GameLogInspectOptions): ToolDe
   return {
     ...GAME_LOG_INSPECT_DECL,
     handler: async (args, context) => {
-      if (options.characterId !== 2
+      if (!Number.isSafeInteger(options.characterId) || (options.characterId ?? 0) <= 0
         || (context.scope && context.scope.characterId !== String(options.characterId))) {
         return { text: '当前角色没有日志排查工具权限。', failed: true };
       }

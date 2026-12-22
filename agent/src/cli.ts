@@ -147,7 +147,8 @@ async function main(): Promise<void> {
   mkdirSync(knowledgeDir, { recursive: true });
 
   const chronicle = new Sts2Chronicle(dataDir);
-  const store = new Sts2LocalStore({ dataDir });
+  const agentId = Math.max(1, Math.floor(readEnvNumber('STS2_AGENT_ID', 1)));
+  const store = new Sts2LocalStore({ dataDir, characterId: agentId });
   const knowledge = new Sts2LocalKnowledge({
     knowledgeDir,
     verifyGameVersion: false,

@@ -7,7 +7,7 @@
  * `CardType.X` / `CardRarity.Y`。
  *
  * 用法：
- *   pnpm exec tsx scripts/sync-sts2-card-names.ts [--pck <path>] [--sources <dir>] [--out <file>]
+ *   node --experimental-transform-types scripts/sync-sts2-card-names.ts [--pck <path>] [--sources <dir>] [--out <file>]
  */
 import { closeSync, existsSync, fstatSync, openSync, readdirSync, readFileSync, readSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';

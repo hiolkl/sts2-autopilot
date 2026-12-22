@@ -1055,7 +1055,8 @@ export class Sts2LocalStore {
     mkdirSync(dirname(dbPath), { recursive: true });
     this.db = openSqliteDatabase(dbPath);
     initSts2LocalSchema(this.db);
-    this.characterId = options.characterId ?? 2;
+    // Agent 命名空间 ID（用于隔离多个 Agent 实例，与游戏内职业 IRONCLAD/SILENT 等无关；职业字段存于 game_character）。
+    this.characterId = options.characterId ?? 1;
     this.ownershipSnapshotPath = options.ownershipSnapshotPath ?? join(options.dataDir, 'agent_run_ownership.json');
     try {
       this.reconcileStrategyExperiences();

@@ -16,7 +16,7 @@
  *   且不写入任何快照文件（避免静默产出空快照，让上游闸门才发现问题）。
  *
  * 用法：
- *   pnpm exec tsx scripts/sync-sts2-untapped-cards.ts [--out-dir <dir>] [--concurrency 8]
+ *   node --experimental-transform-types scripts/sync-sts2-untapped-cards.ts [--out-dir <dir>] [--concurrency 8]
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';

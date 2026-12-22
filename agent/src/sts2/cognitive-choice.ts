@@ -1158,8 +1158,8 @@ export interface ChooseSts2OptionInput {
 
 export async function chooseSts2Option(input: ChooseSts2OptionInput): Promise<Sts2CognitiveChoice | null> {
   const charBlocked = input.decisionBackend === 'local'
-    ? (input.characterId !== undefined && input.characterId !== 2)
-    : input.characterId !== 2;
+    ? (input.characterId !== undefined && (!Number.isSafeInteger(input.characterId) || input.characterId <= 0))
+    : (!Number.isSafeInteger(input.characterId) || (input.characterId ?? 0) <= 0);
   if (charBlocked || input.candidates.length === 0 || (input.candidates.length <= 1 && input.decision !== "card_reward")) return null;
   const startedAt=Date.now();
   const deadline=AbortSignal.timeout(COGNITIVE_CHOICE_TIMEOUT_MS);

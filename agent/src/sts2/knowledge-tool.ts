@@ -48,7 +48,7 @@ export function createSts2KnowledgeTool(options: {
   localKnowledge?: Sts2LocalKnowledge;
 }): ToolDef {
   return { ...STS2_KNOWLEDGE_DECL, handler: async (args, context) => {
-    if ((!options.localKnowledge && !options.runtimeUrl) || options.characterId !== 2
+    if ((!options.localKnowledge && !options.runtimeUrl) || !Number.isSafeInteger(options.characterId) || (options.characterId ?? 0) <= 0
       || context.scope && context.scope.characterId !== String(options.characterId)) {
       return { text: '本次没有可用的角色源码查询连接。', failed: true };
     }
@@ -117,7 +117,7 @@ export function createSts2SourceCodeTool(options: {
   localKnowledge?: Sts2LocalKnowledge;
 }): ToolDef {
   return { ...STS2_SOURCE_CODE_DECL, handler: async (args, context) => {
-    if ((!options.localKnowledge && !options.runtimeUrl) || options.characterId !== 2
+    if ((!options.localKnowledge && !options.runtimeUrl) || !Number.isSafeInteger(options.characterId) || (options.characterId ?? 0) <= 0
       || context.scope && context.scope.characterId !== String(options.characterId)) {
       return { text: '本次没有可用的角色源码直查连接。', failed: true };
     }

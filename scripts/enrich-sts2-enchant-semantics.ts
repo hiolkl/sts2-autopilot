@@ -7,7 +7,7 @@
  * 语义提取本身在 `src/worlds/sts2/enchant-semantics.ts`，与运行期自动注入共用同一份实现。
  *
  * 用法：
- *   pnpm exec tsx scripts/enrich-sts2-enchant-semantics.ts [--knowledge-dir <dir>] [--dry-run]
+ *   node --experimental-transform-types scripts/enrich-sts2-enchant-semantics.ts [--knowledge-dir <dir>] [--dry-run]
  */
 import { createHash } from 'node:crypto';
 import { existsSync, statSync, writeFileSync } from 'node:fs';

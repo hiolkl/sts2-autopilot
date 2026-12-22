@@ -3,7 +3,7 @@
  * 生成 `sts2_spirecodex_relics.json`、`sts2_spirecodex_events.json` 及对应 `.manifest.json` 到部署知识目录。
  *
  * 用法：
- *   pnpm exec tsx scripts/sync-sts2-spirecodex.ts [--out-dir <dir>]
+ *   node --experimental-transform-types scripts/sync-sts2-spirecodex.ts [--out-dir <dir>]
  */
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
