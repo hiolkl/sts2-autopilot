@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net9.0</TargetFramework>
+    <AssemblyName>CombatSolver</AssemblyName><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable>
+    <STS2GameDataDir Condition="'$(STS2GameDataDir)' == ''">E:\steam\steamapps\common\Slay the Spire 2\data_sts2_windows_x86_64</STS2GameDataDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../CombatSolverUiPersistence.cs" Link="CombatSolverUiPersistence.cs" />
+    <Reference Include="0Harmony" HintPath="$(STS2GameDataDir)/0Harmony.dll" />
+  </ItemGroup>
+</Project>

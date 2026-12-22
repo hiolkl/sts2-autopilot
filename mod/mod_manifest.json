@@ -1,0 +1,20 @@
+{
+  "id": "STS2_MCP",
+  "name": "STS2 MCP",
+  "author": "kunology",
+  "description": "MCP server bridge for Slay the Spire 2",
+  "version": "0.4.0",
+  "has_pck": false,
+  "has_dll": true,
+  "affects_gameplay": false,
+  "dependencies": [
+    {
+      "id": "RandomForeseer",
+      "min_version": "0.13.2"
+    },
+    {
+      "id": "OmniscientCrystalSphere",
+      "min_version": "0.4.0"
+    }
+  ]
+}

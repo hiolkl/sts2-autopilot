@@ -1,0 +1,18 @@
+{
+  "name": "sts2-autopilot-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone autonomous decision engine for Slay the Spire 2 (decoupled from Cortico/Neighbor/QQ).",
+  "scripts": {
+    "start": "node --experimental-transform-types src/cli.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "undici": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

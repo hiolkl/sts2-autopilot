@@ -1,0 +1,42 @@
+# Node / TypeScript
+node_modules/
+agent/dist/
+*.tsbuildinfo
+
+# .NET / C# build outputs
+mod/bin/
+mod/obj/
+mod/out/
+mod/*.log
+mod/.backup-*/
+mod/.pytest_cache/
+mod/.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local secrets & runtime data
+.env
+.env.local
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+logs/
+screenshots/
+
+# Optional local/copyrighted extracted datasets (generate via scripts/)
+agent/src/sts2/data/card-names-zh.json
+agent/src/sts2/data/sts2_hook_lifecycle.json
+agent/src/sts2/data/advisor-data.json
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
