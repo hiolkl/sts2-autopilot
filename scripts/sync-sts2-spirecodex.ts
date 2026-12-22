@@ -8,7 +8,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { readTextFile } from '../src/core/util.ts';
+import { readTextFile } from '../agent/src/compat/util.ts';
 
 const BASE_URL = 'https://spire-codex.com';
 const CHARACTERS = ['IRONCLAD', 'SILENT', 'DEFECT', 'NECROBINDER', 'REGENT', 'FOOL'] as const;

@@ -1086,7 +1086,7 @@ export class Sts2LocalStore {
 
   /** 写入已执行的决策快照；与 `POST /sts2/decision` 同语义。 */
   recordDecision(decision: Sts2DecisionMemoryRecord, _recordMemory = true): { stored: boolean; memoryId: null } {
-    if (this.characterId !== 2) throw new Error('决策经验同步仅允许角色 2。');
+    if (!Number.isSafeInteger(this.characterId) || this.characterId <= 0) throw new Error('无效的 characterId。');
     if (!decision || !/^[\w-]{1,120}$/.test(decision.decisionId)
       || !Number.isSafeInteger(decision.runId) || decision.runId <= 0
       || !bounded(decision.decision, 40) || !bounded(decision.reason, STS2_DECISION_REASON_MAX_CHARS)
@@ -1193,7 +1193,7 @@ export class Sts2LocalStore {
 
   /** 写入状态/动作/开局委托事实；与 `POST /sts2/fact` 同语义。 */
   recordFact(fact: Sts2RuntimeFact, nowMs = Date.now()): { stored: boolean } {
-    if (this.characterId !== 2) throw new Error('当前 characterId 无权写入该记录');
+    if (!Number.isSafeInteger(this.characterId) || this.characterId <= 0) throw new Error('无效的 characterId。');
     if (!Number.isSafeInteger(fact.runId) || fact.runId <= 0
       || !Number.isSafeInteger(fact.observedAtMs) || Math.abs(fact.observedAtMs - nowMs) > 30_000) {
       throw new Error('无效的杀戮尖塔2事实时间或对局 ID');
@@ -1271,7 +1271,7 @@ export class Sts2LocalStore {
 
   /** 写入并幂等校验战斗出牌与律析统计；与 `POST /sts2/combat-usage` 同协议。 */
   recordCardUsage(runId: number, battles: Sts2UsageBattle[]): Sts2UsageReceipt[] {
-    if (this.characterId !== 2) throw new Error('当前 characterId 无权写入该记录');
+    if (!Number.isSafeInteger(this.characterId) || this.characterId <= 0) throw new Error('无效的 characterId。');
     if (!Number.isSafeInteger(runId) || runId < 1 || !Array.isArray(battles) || !battles.length || battles.length > 20) {
       throw new Error('invalid STS2 card usage batch');
     }
@@ -1377,7 +1377,7 @@ export class Sts2LocalStore {
     report: RunRecapReport,
     options?: { deferReview?: boolean },
   ): { stored: boolean; reportStored: boolean; reviewPending: boolean } {
-    if (this.characterId !== 2) throw new Error('当前 characterId 无权写入该记录');
+    if (!Number.isSafeInteger(this.characterId) || this.characterId <= 0) throw new Error('无效的 characterId。');
     if (!report || !Number.isSafeInteger(report.runId) || report.runId <= 0
       || !['victory', 'loss'].includes(report.outcome) || !bounded(report.character, 120)) {
       throw new Error('无效的杀戮尖塔2战报');
@@ -1467,7 +1467,7 @@ export class Sts2LocalStore {
     scope: Sts2PracticeScope,
     catalog?: readonly Sts2CatalogCardRef[],
   ): unknown {
-    if (scope.characterId !== 2 || !CONVERSATION_ID_RE.test(scope.conversationId)) {
+    if (!Number.isSafeInteger(scope.characterId) || scope.characterId <= 0 || !CONVERSATION_ID_RE.test(scope.conversationId)) {
       throw new Error('无效的试用计划会话');
     }
     const operation = args.operation;
@@ -1618,7 +1618,7 @@ export class Sts2LocalStore {
     args: Record<string, unknown>,
     scope: { characterId: number; conversationId: string },
   ): { issue_id: string; scope_kind: Sts2PlaybookScopeKind; scope_key: string; status: string; saved_for_review: true } {
-    if (scope.characterId !== 2 || !CONVERSATION_ID_RE.test(scope.conversationId)) {
+    if (!Number.isSafeInteger(scope.characterId) || scope.characterId <= 0 || !CONVERSATION_ID_RE.test(scope.conversationId)) {
       throw new Error('无效的学习问题会话或字段');
     }
     const parsed = this.parseSaveRuleArgs(args);
@@ -1684,7 +1684,7 @@ export class Sts2LocalStore {
     args: Record<string, unknown>,
     scope: { characterId: number; conversationId: string; isOwner?: boolean },
   ): unknown {
-    if (scope.characterId !== 2 || !CONVERSATION_ID_RE.test(scope.conversationId)) {
+    if (!Number.isSafeInteger(scope.characterId) || scope.characterId <= 0 || !CONVERSATION_ID_RE.test(scope.conversationId)) {
       throw new Error('无效的学习问题会话或字段');
     }
     const allowed = new Set([
@@ -2577,7 +2577,7 @@ export class Sts2LocalStore {
 
   /** 读取可被重玩或分享的历史归属对局，按结束时间倒序返回最近 6 局。 */
   readChatRunHistory(conversationId: string, nowMs = Date.now()): Sts2ChatRunHistoryEntry[] {
-    if (this.characterId !== 2) return [];
+    if (!Number.isSafeInteger(this.characterId) || this.characterId <= 0) return [];
     const owned = new Set(this.getAgentRunIds());
     const requests = this.db.prepare(
       "SELECT run_id, json_extract(source_json, '$.conversation') AS conversation_json FROM sts2_run_requests WHERE character_id = ? AND json_valid(source_json)",
@@ -3007,7 +3007,7 @@ export class Sts2LocalStore {
     gameCharacter?: string | null;
     runMode?: string | null;
   }): { issueId: string; status: string; created: boolean } {
-    if (this.characterId !== 2) throw new Error('学习问题仅允许角色 2。');
+    if (!Number.isSafeInteger(this.characterId) || this.characterId <= 0) throw new Error('无效的 characterId。');
     if (!CONVERSATION_ID_RE.test(input.conversationId)) throw new Error('无效的学习问题会话或字段');
     if (!Number.isSafeInteger(input.runId) || input.runId < 1) throw new Error('无效的学习对局');
     const sourceMessageId = String(input.sourceMessageId ?? '').trim();

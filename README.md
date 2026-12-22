@@ -42,17 +42,26 @@ sts2-autopilot-oss/
     └── MIGRATION_AUDIT.md  # 剥离清单、脱敏记录与后续重构建议
 ```
 
+## 前置依赖
+
+- **Node.js ≥ 22.6**（使用原生 `node:sqlite` 与 `--experimental-transform-types`）
+- **.NET SDK 9.0**（仅自行编译 `mod/` 时需要）
+- **游戏端外部 Mod**：
+  - **`RandomForeseer`**（编译期 + 运行期必需；编译时需指向 `lib/<version>/` 下的真实程序集，不能用根目录 Loader 壳）
+  - **`OmniscientCrystalSphere`**（`mod_manifest.json` 运行期依赖）
+  - **`CombatSolver`**（战斗内自动出牌：**本 Agent 专注局外决策**，默认 `combatMode='native'` 不直接出战斗牌，请在游戏中提前开启 `CombatSolver` 的 Full Auto 模式）
+
 ## 快速开始
 
 ### 1. 编译并安装游戏端 Mod
 
-前置：.NET SDK（`net9.0`）以及对应游戏版本的 `RandomForeseer.dll`（指向其 `lib/<version>/` 下的真实程序集目录）。
-
 ```powershell
-dotnet build mod/STS2_MCP.csproj -c Release -p:RandomForeseerDir="<path-to-RandomForeseer>/lib/<version>"
+dotnet build mod/STS2_MCP.csproj -c Release `
+  -p:STS2GameDir="<path-to-Slay-the-Spire-2>" `
+  -p:RandomForeseerDir="<path-to-RandomForeseer>/lib/<version>"
 ```
 
-将编译输出的 `STS2_MCP.dll` 与 `mod/mod_manifest.json` 放入 `<SlayTheSpire2>/mods/STS2_MCP/`，启动游戏并启用 Mod，默认监听 `http://127.0.0.1:15526`。
+将编译输出的 `STS2_MCP.dll` 与 `mod/mod_manifest.json` 放入 `<SlayTheSpire2>/mods/STS2_MCP/`，启动游戏并启用 Mod，默认监听 `http://127.0.0.1:15526`（仅绑定本机回环地址，**无鉴权**，请勿暴露到公网）。
 
 ### 2. 配置并运行 Agent
 

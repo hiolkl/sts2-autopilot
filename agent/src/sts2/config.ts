@@ -127,7 +127,7 @@ export const STS2_DEFAULTS: Sts2ConfigSection = {
   playstyleInjectionMode: 'conditional',
   knowledgeDir: '',
   sourceCodeDir: '',
-  seedAssistance: { enabled: true, apiBase: 'http://127.0.0.1:15527', timeoutMs: 30000 },
+  seedAssistance: { enabled: false, apiBase: 'http://127.0.0.1:15527', timeoutMs: 30000 },
   simulation: {
     enabled: false,
     apiBase: 'http://127.0.0.1:52324',

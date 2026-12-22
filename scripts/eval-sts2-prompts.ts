@@ -4,9 +4,9 @@
  * 若传入 `--live`（或设置 STS2_LLM_BASE_URL），将向配置模型发起真实评测对比。
  */
 import { resolve } from 'node:path';
-import { readTextFile } from '../src/core/util.ts';
-import { createSts2PromptCompleter } from '../src/worlds/sts2/local-model.ts';
-import { evaluateSts2PromptCases, type Sts2PromptEvalCase } from '../src/worlds/sts2/prompt-eval.ts';
+import { readTextFile } from '../agent/src/compat/util.ts';
+import { createSts2PromptCompleter } from '../agent/src/sts2/local-model.ts';
+import { evaluateSts2PromptCases, type Sts2PromptEvalCase } from '../agent/src/sts2/prompt-eval.ts';
 
 const BUILTIN_CASES: Sts2PromptEvalCase[] = [
   {

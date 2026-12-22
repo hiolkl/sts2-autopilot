@@ -22,7 +22,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import path, { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { readTextFile } from '../src/core/util.ts';
+import { readTextFile } from '../agent/src/compat/util.ts';
 
 const BASE_URL = 'https://sts2.untapped.gg';
 const SITEMAP_CARDS_URL = `${BASE_URL}/sitemap/cards.xml`;

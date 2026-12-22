@@ -12,12 +12,12 @@
 import { createHash } from 'node:crypto';
 import { existsSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { readTextFile } from '../src/core/util.ts';
+import { readTextFile } from '../agent/src/compat/util.ts';
 import {
   extractEnchantHookSemantics,
   renderEnchantHookSemantics,
   type EnchantHookSemantics,
-} from '../src/worlds/sts2/enchant-semantics.ts';
+} from '../agent/src/sts2/enchant-semantics.ts';
 
 /** 正文里这段的标题；已存在时原地替换，保证脚本可反复执行。 */
 const SECTION_TITLE = '钩子语义（源码契约，不是牌面文案）：';

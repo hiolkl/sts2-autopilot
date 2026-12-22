@@ -6,23 +6,19 @@
     <DefineConstants>$(DefineConstants);STS2_MCP_MERCHANT_PREDICTION</DefineConstants>
     <LangVersion>latest</LangVersion>
     <!-- Set your STS2 install path here, or pass as: dotnet build -p:STS2GameDir="..." -->
-    <STS2GameDir Condition="'$(STS2GameDir)' == ''">E:\steam\steamapps\common\Slay the Spire 2</STS2GameDir>
+    <STS2GameDir Condition="'$(STS2GameDir)' == ''"></STS2GameDir>
     <STS2GameDataDir Condition="'$(STS2GameDataDir)' == '' and '$(OS)' == 'Windows_NT'">$(STS2GameDir)/data_sts2_windows_x86_64</STS2GameDataDir>
     <!-- macOS support: DLLs live inside the .app bundle under Resources/data_sts2_macos_arm64 -->
     <STS2GameDataDir Condition="'$(STS2GameDataDir)' == '' and $([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::OSX)))">$(STS2GameDir)/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_arm64</STS2GameDataDir>
     <!-- Linux fallback (original behavior) -->
     <STS2GameDataDir Condition="'$(STS2GameDataDir)' == '' and '$(OS)' != 'Windows_NT' and !$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::OSX)))">$(STS2GameDir)/data_sts2_linuxbsd_x86_64</STS2GameDataDir>
     <!--
-      RandomForeseer 引用目录。工坊版（workshop/content/2868840/3747531952）是「Loader + lib/<版本>」结构，
-      根目录的 RandomForeseer.dll 只是 25KB 的 Loader，不含 RandomForeseer.* 类型；真实程序集在 lib/<版本>/ 下。
-      解析顺序：显式传入 > mods/RandomForeseer（若已手动安装完整程序集）> 工坊变体（按游戏版本选）。
-      也可手动指定：dotnet build -p:RandomForeseerDir="...\lib\0.17.1"
+      RandomForeseer 引用目录。工坊版是「Loader + lib/<版本>」结构，
+      根目录的 RandomForeseer.dll 只是 Loader 壳，不含 RandomForeseer.* 类型；真实程序集在 lib/<版本>/ 下。
+      解析顺序：显式传入 > mods/RandomForeseer（若已手动安装完整程序集）。
+      编译示例：dotnet build -p:STS2GameDir="..." -p:RandomForeseerDir="...\lib\<version>"
     -->
-    <!-- 游戏 0.115.0 对应 RandomForeseer 0.18.2（min-game-version 0.114.0）；0.13.22 是 0.111.x 的旧分支，缺 NonCombatGeneration。 -->
-    <STS2WorkshopRandomForeseerDir Condition="'$(STS2WorkshopRandomForeseerDir)' == ''">E:\steam\steamapps\workshop\content\2868840\3747531952\lib\0.18.2</STS2WorkshopRandomForeseerDir>
-    <RandomForeseerDir Condition="'$(RandomForeseerDir)' == '' and Exists('$(STS2GameDir)/mods/RandomForeseer/RandomForeseer.dll')">$(STS2GameDir)/mods/RandomForeseer</RandomForeseerDir>
-    <RandomForeseerDir Condition="'$(RandomForeseerDir)' == '' and Exists('$(STS2WorkshopRandomForeseerDir)/RandomForeseer.dll')">$(STS2WorkshopRandomForeseerDir)</RandomForeseerDir>
-    <RandomForeseerDir Condition="'$(RandomForeseerDir)' == ''">$(STS2GameDir)/mods/RandomForeseer</RandomForeseerDir>
+    <RandomForeseerDir Condition="'$(RandomForeseerDir)' == '' and '$(STS2GameDir)' != '' and Exists('$(STS2GameDir)/mods/RandomForeseer/RandomForeseer.dll')">$(STS2GameDir)/mods/RandomForeseer</RandomForeseerDir>
   </PropertyGroup>
 
   <ItemGroup>
@@ -50,7 +46,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="McpMod.ExactSolver.cs" />
     <Compile Remove="tests/**/*.cs" />
     <!-- Expose RandomForeseer's internal prediction APIs -->
     <Publicize Include="RandomForeseer" />
